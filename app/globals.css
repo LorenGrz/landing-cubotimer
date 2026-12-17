@@ -1,0 +1,129 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* The app's Oscuro theme (near-black, light ink, the F sticker's green as accent), named the way
+   the taste motion layer and the moment read their tokens: --bg, --ink, --action, --card,
+   --line-strong, --font-display, --t-h2. */
+:root {
+  --bg: #0d0d0f;
+  --ink: #efeee9;
+  --muted: #9a99a1;
+  --accent: #1fc26f;
+  --action: #efeee9;
+  --action-ink: #0d0d0f;
+  --card: #18181b;
+  --line: #2a2a2f;
+  --line-strong: #4a4a52;
+  --r-lg: 24px;
+  --s-2: 0.5rem;
+  --font-display: var(--font-martian), ui-monospace, monospace;
+  --display-weight: 500;
+  --display-tracking: -0.02em;
+  --t-h2: clamp(1.75rem, 3.4vw, 2.75rem);
+}
+
+/* The app's Claro theme for the one light section. */
+.ground-claro {
+  --bg: #f1f0eb;
+  --ink: #131316;
+  --muted: #5c5a56;
+  --accent: #128a4c;
+  --action: #131316;
+  --action-ink: #f1f0eb;
+  --card: #ffffff;
+  --line: #dcdad2;
+  --line-strong: #b9b6ac;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+html {
+  background: var(--bg);
+  color: var(--ink);
+  -webkit-tap-highlight-color: transparent;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* One section per screen (taste layout): every section is --h screens tall (--hm on a phone,
+   where stacking makes it taller) and grows rather than overlap. One container with equal edges:
+   24px on a phone, 48px on a tablet, 96px from 1280px. */
+:root {
+  --gut: 24px;
+  --padt: 72px;
+  --padb: 48px;
+}
+@media (min-width: 768px) {
+  :root {
+    --gut: 48px;
+    --padt: 88px;
+    --padb: 88px;
+  }
+}
+@media (min-width: 1280px) {
+  :root {
+    --gut: 96px;
+  }
+}
+.wrap {
+  position: relative;
+  z-index: 1;
+  width: min(100% - 2 * var(--gut), 1248px);
+  margin-inline: auto;
+}
+.section {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  min-height: calc(var(--hm, var(--h, 1)) * 100svh);
+  padding: var(--padt) 0 var(--padb);
+}
+@media (min-width: 1024px) {
+  .section {
+    min-height: calc(var(--h, 1) * 100svh);
+  }
+}
+
+/* Buttons take the app's own look: a light fill on near-black, or a quiet outline. Their hover,
+   press and transitions come from the motion layer (assets/motion/motion.css), never from here. */
+@layer components {
+  .btn {
+    display: inline-flex;
+    min-height: 3.25rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 1rem;
+    border: 1px solid transparent;
+    padding: 0 1.5rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .btn--primary {
+    background: var(--action);
+    color: var(--action-ink);
+  }
+  .btn--secondary {
+    border-color: var(--line-strong);
+    color: var(--ink);
+  }
+  .skip-link {
+    position: absolute;
+    left: 0;
+    top: 0.75rem;
+    z-index: 50;
+    transform: translateY(-200%);
+    border-radius: 0.75rem;
+    background: var(--action);
+    padding: 0.75rem 1rem;
+    color: var(--action-ink);
+    font-weight: 600;
+  }
+  .skip-link:focus-visible {
+    transform: none;
+  }
+}

@@ -1,0 +1,25 @@
+# dependencies
+node_modules/
+
+# build output
+out/
+.next/
+*.tsbuildinfo
+
+# env files
+.env*
+
+# logs
+*.log
+npm-debug.log*
+
+# caches and local tool output
+.eslintcache
+.taste-skill/
+shots/
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
