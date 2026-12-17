@@ -25,7 +25,7 @@ const FEATURES = [
   },
   {
     title: 'Una lista por cubo, de 2x2 a 7x7',
-    body: 'Cada tamaño guarda sus tiempos y su scramble del largo justo.',
+    body: 'Cada tamaño guarda sus tiempos, y su scramble tiene el largo justo.',
   },
   {
     title: 'Inspección de 15 segundos',
@@ -33,7 +33,7 @@ const FEATURES = [
   },
   {
     title: 'La notación del cubo, dibujada',
-    body: 'Las seis caras y cada giro sobre la cruz del cubo.',
+    body: 'Las seis caras y cada tipo de giro sobre la cruz del cubo.',
   },
 ];
 
@@ -51,6 +51,8 @@ function OpenButton() {
 }
 
 type StageProps = {
+  /** the panel's ground: the card colour, or the page ground where the section is already the card colour */
+  ground?: string;
   file: string;
   alt: string;
   className?: string;
@@ -61,10 +63,18 @@ type StageProps = {
 };
 
 /** The right half of a split: one screenshot centred on a panel that spans the column. */
-function Stage({ file, alt, className = '', priority = false, small = false, fill = false }: StageProps) {
+function Stage({
+  file,
+  alt,
+  className = '',
+  priority = false,
+  small = false,
+  fill = false,
+  ground = 'bg-[var(--card)]',
+}: StageProps) {
   return (
     <div
-      className={`flex justify-center overflow-hidden rounded-3xl border border-[var(--line)] bg-[var(--card)] px-6 ${fill ? 'items-center py-8' : 'pt-8'} lg:col-span-6 lg:col-start-7 ${small ? 'lg:h-[520px]' : 'lg:h-[620px]'} lg:items-center lg:py-8 ${className}`}
+      className={`flex justify-center overflow-hidden rounded-3xl border border-[var(--line)] ${ground} px-6 ${fill ? 'items-center py-8' : 'pt-8'} lg:col-span-6 lg:col-start-7 ${small ? 'lg:h-[520px]' : 'lg:h-[620px]'} lg:items-center lg:py-8 ${className}`}
     >
       <PhoneShot
         file={file}
@@ -150,6 +160,7 @@ export default function Home() {
               </ol>
             </div>
             <Stage
+              ground="bg-fondo"
               file="ready.webp"
               alt="El timer mientras se mantiene apretado: todo lo demás desapareció y el 0.00 y las dos manos están en verde, listos para soltar."
             />
@@ -243,8 +254,9 @@ export default function Home() {
               </div>
             </div>
             <Stage
+              ground="bg-fondo"
               file="running.webp"
-              alt="El timer corriendo: la pantalla negra muestra solo 3.36 en grande."
+              alt="El timer corriendo: la pantalla negra muestra solo 3.51 en grande."
               small
             />
           </div>

@@ -28,7 +28,7 @@ export const metadata: Metadata = {
         url: shareImage,
         width: 1200,
         height: 630,
-        alt: 'CuboTimer en tres celulares: el tiempo en reposo, las manos en verde listas para soltar y la lista de tiempos.',
+        alt: 'Tres pantallas de CuboTimer: el tiempo en reposo, el número y las manos en verde listos para soltar, y la lista de tiempos.',
       },
     ],
   },

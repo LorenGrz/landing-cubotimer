@@ -8,7 +8,7 @@
 :root {
   --bg: #0d0d0f;
   --ink: #efeee9;
-  --muted: #9a99a1;
+  --muted: #7c7b83;
   --accent: #1fc26f;
   --action: #efeee9;
   --action-ink: #0d0d0f;
@@ -23,11 +23,13 @@
   --t-h2: clamp(1.75rem, 3.4vw, 2.75rem);
 }
 
-/* The app's Claro theme for the one light section. */
+/* The app's Claro theme for the one light section. The accent is a darker green than the app's
+   #1fc26f so the focus ring keeps 3:1 on the light ground; --line-strong (both themes) is the
+   landing's own, for the outline button. */
 .ground-claro {
   --bg: #f1f0eb;
   --ink: #131316;
-  --muted: #5c5a56;
+  --muted: #6c6a66;
   --accent: #128a4c;
   --action: #131316;
   --action-ink: #f1f0eb;
