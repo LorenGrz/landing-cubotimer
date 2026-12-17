@@ -36,6 +36,9 @@ Sibling repos of the same pattern: `landing-anotadortruco`, `landing-humandetect
   prefix the basePath for `public/` files: use `BASE` from `lib/base.ts`.
 - Tailwind CSS 3, TypeScript strict, npm with `package-lock.json`.
 - The look is the app's own: palette and type come from CuboTimer.
+- The layout departs from `landing-anotadortruco` where the taste gate asked for it: every split is
+  6+6 columns with the screenshot on a `Stage` panel, features are a list (a card row of four copies
+  failed `card-layout`), and the dealt `word-highlight` moment gets its own statement section.
 - The app appears only in real screenshots: no HTML drawings or mocks of its UI, and every claim
   on the page is checked against the app repo.
 - The taste kit files in `public/assets/` stay unchanged copies (its gate compares them with the
