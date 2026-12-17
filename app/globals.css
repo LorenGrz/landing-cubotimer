@@ -8,14 +8,12 @@
 :root {
   --bg: #0d0d0f;
   --ink: #efeee9;
-  --muted: #7c7b83;
   --accent: #1fc26f;
   --action: #efeee9;
   --action-ink: #0d0d0f;
   --card: #18181b;
   --line: #2a2a2f;
   --line-strong: #4a4a52;
-  --r-lg: 24px;
   --s-2: 0.5rem;
   --font-display: var(--font-martian), ui-monospace, monospace;
   --display-weight: 500;
@@ -29,7 +27,6 @@
 .ground-claro {
   --bg: #f1f0eb;
   --ink: #131316;
-  --muted: #6c6a66;
   --accent: #128a4c;
   --action: #131316;
   --action-ink: #f1f0eb;

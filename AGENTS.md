@@ -21,7 +21,7 @@ Sibling repos of the same pattern: `landing-anotadortruco`, `landing-humandetect
 | `app/layout.tsx` | Fonts (Martian Mono, Instrument Sans via `next/font`), head tags (title, description, Open Graph, Twitter, icon, theme-color, `page-type`/`site-kind` metas), the motion layer's CSS and head scripts |
 | `app/page.tsx` | The page: header, hero (`idle`), three steps (`ready`), the `word-highlight` statement, features as a text list (`light`), screenshots (`times`, `notation`, `big`), closing footer (`running`). Each split is 6+6 columns with the screenshot on a `Stage` panel |
 | `app/globals.css` | The app's Oscuro and Claro palettes as CSS tokens (`--font-display`, `--t-h2` for the moment), the section box (one section per screen), buttons |
-| `tailwind.config.ts` | The same palette as Tailwind colours, kept in sync by hand with the app's `app/globals.css`, plus the six sticker colours |
+| `tailwind.config.ts` | The same palette as Tailwind colours, kept in sync by hand with the app's `app/globals.css`; only the tokens the page uses |
 | `components/PhoneShot.tsx` | A screenshot in a phone frame |
 | `components/KitMotion.tsx` | Loads `motion.js` and the moments loader after hydration |
 | `lib/base.ts` | `BASE` (the basePath for `public/` files) and the outside URLs |
