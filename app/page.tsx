@@ -167,21 +167,6 @@ export default function Home() {
           </div>
         </section>
 
-        {/* The dealt moment: one statement that lights up word by word */}
-        <section
-          id="foco"
-          className="section statement"
-          style={screens(1)}
-          data-moment="word-highlight"
-          aria-label="Foco"
-        >
-          <div className="wrap">
-            <p className="mo-wh__text">
-              Mientras corre, la pantalla muestra <strong>un solo número</strong>. Al frenar, todo vuelve a su
-              lugar.
-            </p>
-          </div>
-        </section>
 
         {/* Features, on the app's Claro theme */}
         <section id="funciones" className="section ground-claro" style={screens(1, 2)}>

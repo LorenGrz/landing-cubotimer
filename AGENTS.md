@@ -19,14 +19,14 @@ Sibling repos of the same pattern: `landing-anotadortruco`, `landing-humandetect
 | Path | What it holds |
 |---|---|
 | `app/layout.tsx` | Fonts (Martian Mono, Instrument Sans via `next/font`), head tags (title, description, Open Graph, Twitter, icon, theme-color, `page-type`/`site-kind` metas), the motion layer's CSS and head scripts |
-| `app/page.tsx` | The page: header, hero (`idle`), three steps (`ready`), the `word-highlight` statement, features as a text list (`light`), screenshots (`times`, `notation`, `big`), closing footer (`running`). Each split is 6+6 columns with the screenshot on a `Stage` panel |
-| `app/globals.css` | The app's Oscuro and Claro palettes as CSS tokens (`--font-display`, `--t-h2` for the moment), the section box (one section per screen), buttons |
+| `app/page.tsx` | The page: header, hero (`idle`), three steps (`ready`), features as a text list (`light`), screenshots (`times`, `notation`, `big`), closing footer (`running`). Each split is 6+6 columns with the screenshot on a `Stage` panel |
+| `app/globals.css` | The app's Oscuro and Claro palettes as CSS tokens (`--font-display` for the headings), the section box (one section per screen), buttons |
 | `tailwind.config.ts` | The same palette as Tailwind colours, kept in sync by hand with the app's `app/globals.css`; only the tokens the page uses |
 | `components/PhoneShot.tsx` | A screenshot in a phone frame |
-| `components/KitMotion.tsx` | Loads `motion.js` and the moments loader after hydration |
+| `components/KitMotion.tsx` | Loads `motion.js` after hydration |
 | `lib/base.ts` | `BASE` (the basePath for `public/` files) and the outside URLs |
 | `public/capturas/` | Real 390x844 screenshots of the live app (https://lorengrz.github.io/CuboTimer/), WebP at 520px wide (460 for `running`, shown smaller), sized for the perf check; every picture of the app on the page is one of these |
-| `public/assets/` | Unchanged copies of the taste kit: `motion/` (hero entrance, hover, press) and `moments/` (the `word-highlight` moment on the `#foco` statement) |
+| `public/assets/` | Unchanged copies of the taste kit: `motion/` (hero entrance, hover, press) |
 | `public/og.jpg`, `public/icon.svg`, `public/icon-192.png` | Share image (three screenshots on the app's ground) and the app's own icons |
 
 ## Stack and decisions
@@ -38,7 +38,9 @@ Sibling repos of the same pattern: `landing-anotadortruco`, `landing-humandetect
 - The look is the app's own: palette and type come from CuboTimer.
 - The layout departs from `landing-anotadortruco` where the taste gate asked for it: every split is
   6+6 columns with the screenshot on a `Stage` panel, features are a list (a card row of four copies
-  failed `card-layout`), and the dealt `word-highlight` moment gets its own statement section.
+  failed `card-layout`). The page has no dealt moment: the `word-highlight` statement (`#foco`) was
+  removed on 2026-12-22 at Loren's request (it said nothing the page needed), so the taste gate's
+  `moment-none` is Loren's decision, not a defect to fix.
 - The app appears only in real screenshots: no HTML drawings or mocks of its UI, and every claim
   on the page is checked against the app repo.
 - The taste kit files in `public/assets/` stay unchanged copies (its gate compares them with the
