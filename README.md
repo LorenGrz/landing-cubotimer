@@ -13,7 +13,7 @@ No tiene servidor ni lógica propia: muestra capturas reales del timer y enlaza 
 
 - Next.js 16 (App Router, `output: 'export'`)
 - Tailwind CSS 3, TypeScript
-- La capa de movimiento de taste (`public/assets/motion`) y un momento (`public/assets/moments`)
+- La capa de movimiento de taste (`public/assets/motion`)
 - npm, Node 22
 
 ## Comandos

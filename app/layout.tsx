@@ -43,9 +43,6 @@ export const viewport: Viewport = {
 // The hero's words wait for motion.js instead of flashing (taste motion layer, hero entrance).
 const ENTER =
   "document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)";
-// The moment's CSS shows its finished state if its module never arrives.
-const MOMENTS =
-  "document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)";
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -62,7 +59,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <style>{'.loop-pause{display:none!important}'}</style>
         <link rel="stylesheet" href={`${BASE}/assets/motion/motion.css`} />
         <script dangerouslySetInnerHTML={{ __html: ENTER }} />
-        <script dangerouslySetInnerHTML={{ __html: MOMENTS }} />
       </head>
       <body className="bg-fondo font-sans text-texto antialiased">
         {children}
